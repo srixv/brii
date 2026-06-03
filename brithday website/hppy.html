@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>surprise</title>
+</head>
+
+<body>
+
+<form>
+  <h3>
+    Heyy Girl!
+    <span>get your wish</span>
+  </h3>
+  <button type="button" onclick="startMagic()">
+    GET...
+  </button>
+</form>
+
+<!-- BUG FIX: Only ONE countdown div (was duplicate before) -->
+<div id="countdown"></div>
+
+<!-- SONG -->
+<audio id="song" src="lik.mp3"></audio>
+
+<!-- BUG FIX: Only ONE fireworks script (was loaded twice before) -->
+<script src="https://cdn.jsdelivr.net/npm/tsparticles-confetti@2/tsparticles.confetti.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fireworks-js@2.10.8/dist/index.umd.js"></script>
+
+<h1 id="birthdayText"></h1>
+
+<button id="celebrateBtn" onclick="showCard()">
+    Let's start
+</button>
+
+<!-- CALENDAR SCREEN -->
+<div id="calendarScreen">
+    <div id="calendarBox">
+        <h2>JUNE</h2>
+        <div id="dateNumber">27</div>
+    </div>
+</div>
+
+<div id="birthdayCard">
+    <h2>Happiee Birthday Lathika 🎂</h2>
+    <p>
+        Intha naal unaku romba special ah irukanum
+        Un life full ah happiness,
+        love, success, smiles oda niraya irukanum<br>
+        Stay happy forever..❤️
+    </p>
+    <button id="seeNowBtn" onclick="showPhotos()">
+        See Now >>>
+    </button>
+</div>
+
+<!-- PHOTO GALLERY -->
+<div id="photoGallery" style="display:none;">
+    
+    <div class="gallery">
+
+        <div class="card">
+            <img src="5.jpg">
+            <div class="content">
+                <h2>Lathika ❤️</h2>
+                <p>My favourite smile</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="6.jpg">
+            <div class="content">
+                <h2>Lathika ❤️</h2>
+                <p>Always special</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="7.jpg">
+            <div class="content">
+                <h2>Lathika ❤️</h2>
+                <p>Forever ❤️</p>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+<div class="fireworks-container"></div>
+
+<button id="voiceBtn" onclick="playVoice()" style="display:none;">
+   wish
+</button>
+
+<img id="finalPhoto" src="final.jpg" style="display:none;">
+
+<canvas id="confettiCanvas"></canvas>
+
+<button id="endBtn" onclick="startEnd()" style="display:none;"> END </button>
+
+<div id="blackFade"></div>
+<div id="heartTrail"></div>
+
+<div id="finalMessageBox">
+    <h2 id="finalTyping"></h2>
+</div>
+
+<div id="creditsBox" style="display:none;">
+    <div class="creditLine">Made with by Srii</div>
+    <div class="creditLine">For One Special Girl</div>
+    <div class="creditLine">Lathika</div>
+    <div id="foreverText">Forever</div>
+</div>
+
+<button id="redirectBtn" onclick="goNextPage()">
+   last one →
+</button>
+
+<div class="crafted-by">
+    <a href="https://instagram.com/__the__sri___/" target="_blank">
+        This site crafted by Srii 
+    </a>
+</div>
+
+
+<script>
+
+function startMagic(){
+    document.querySelector("form").style.display = "none";
+    document.getElementById("song").play();
+
+    setTimeout(() => {
+        let count = 3;
+        const countdown = document.getElementById("countdown");
+        countdown.style.display = "block";
+        countdown.innerHTML = count;
+
+        let timer = setInterval(() => {
+            count--;
+            if(count > 0){
+                countdown.innerHTML = count;
+            } else if(count == 0){
+                clearInterval(timer);
+                countdown.innerHTML = "";
+                startHearts();
+                setTimeout(() => {
+                    countdown.style.display = "none";
+                    showBirthdayText();
+                }, 2000);
+            }
+        }, 1000);
+    }, 2000);
+}
+
+function startHearts(){
+    setInterval(() => {
+        confetti({
+            particleCount: 2,
+            spread: 360,
+            startVelocity: 8,
+            gravity: 0.15,
+            ticks: 400,
+            scalar: 2.5,
+            shapes: ["heart"],
+            colors: ["#ff4d6d","#ff85a2","#ffc2d1"],
+            origin: { x: Math.random(), y: Math.random() - 0.2 }
+        });
+    }, 120);
+}
+
+function showBirthdayText(){
+    const text = "Happiest Birthday girl !";
+    let i = 0;
+    const el = document.getElementById("birthdayText");
+    el.style.display = "block";
+    el.innerHTML = "";
+
+    const typing = setInterval(() => {
+        el.innerHTML += text.charAt(i);
+        i++;
+        if(i >= text.length){
+            clearInterval(typing);
+            const btn = document.getElementById("celebrateBtn");
+            btn.style.display = "block";
+            setTimeout(() => { btn.style.opacity = "1"; }, 100);
+        }
+    }, 220);
+}
+
+function showCard(){
+    document.getElementById("birthdayText").style.display = "none";
+    document.getElementById("celebrateBtn").style.display = "none";
+
+    const calendar = document.getElementById("calendarScreen");
+    const date = document.getElementById("dateNumber");
+    calendar.style.display = "flex";
+
+    setTimeout(() => {
+        date.style.transform = "rotateX(90deg)";
+        setTimeout(() => {
+            date.innerHTML = "28";
+            date.style.transform = "rotateX(0deg)";
+            confetti({ particleCount: 150, spread: 120, origin: { y: 0.6 } });
+        }, 400);
+    }, 1500);
+
+    setTimeout(() => {
+        calendar.style.display = "none";
+        document.getElementById("birthdayCard").style.display = "block";
+    }, 4000);
+}
+
+function showPhotos(){
+    document.getElementById("birthdayCard").style.display = "none";
+    document.getElementById("photoGallery").style.display = "flex";
+
+    startFireworks();
+
+    setTimeout(() => {
+        const btn = document.getElementById("voiceBtn");
+        btn.style.display = "block";
+        btn.style.opacity = "1";
+    }, 10000);
+}
+
+function startFireworks(){
+    const container = document.querySelector('.fireworks-container');
+    const fireworks = new Fireworks.default(container, {
+        autoresize: true,
+        opacity: 0.9,
+        acceleration: 1.02,
+        friction: 0.98,
+        gravity: 1.5,
+        particles: 140,
+        traceLength: 20,
+        traceSpeed: 10,
+        explosion: 6,
+        intensity: 30
+    });
+    fireworks.start();
+}
+
+function playVoice(){
+    const bgSong = document.getElementById("song");
+    bgSong.volume = 0.2;
+
+    document.getElementById("photoGallery").style.display = "none";
+    document.getElementById("birthdayCard").style.display = "none";
+    document.getElementById("voiceBtn").style.display = "none";
+    document.getElementById("finalPhoto").style.display = "block";
+
+    for(let i = 0; i < 8; i++){
+        setTimeout(() => {
+            confetti({
+                particleCount: 180,
+                spread: 360,
+                startVelocity: 45,
+                gravity: 0.7,
+                ticks: 250,
+                scalar: 1.3,
+                origin: { x: Math.random(), y: Math.random() - 0.2 }
+            });
+        }, i * 400);
+    }
+
+    const speech = new SpeechSynthesisUtterance(
+        ".....Happiest birthday laththikaa..... stay happy forever..... "
+    );
+    speech.lang = "en-IN";
+    speech.rate = 0.90;
+    speech.pitch = 1.7;
+    speechSynthesis.cancel();
+    speechSynthesis.speak(speech);
+
+    speech.onend = () => { bgSong.volume = 1; };
+
+    confetti({ particleCount: 250, spread: 160, origin: { y: 0.6 } });
+    startFireworks();
+    startHearts();
+
+    setTimeout(() => {
+        const btn = document.getElementById("endBtn");
+        btn.style.display = "block";
+        setTimeout(() => { btn.style.opacity = "1"; }, 100);
+    }, 5000);
+}
+
+function startEnd(){
+    const fade = document.getElementById("blackFade");
+    fade.style.opacity = "1";
+
+    document.getElementById("finalPhoto").style.display = "none";
+    document.getElementById("endBtn").style.display = "none";
+
+    setInterval(() => {
+        confetti({
+            particleCount: 25,
+            spread: 120,
+            startVelocity: 25,
+            gravity: 1,
+            ticks: 150,
+            origin: { x: Math.random(), y: Math.random() - 0.2 }
+        });
+    }, 1000);
+
+    document.getElementById("finalMessageBox").style.display = "block";
+
+    const msg = "Once Again Happiest Birthday My Girl ❤️";
+    let i = 0;
+    const el = document.getElementById("finalTyping");
+    el.innerHTML = "";
+
+    const typing = setInterval(() => {
+        el.innerHTML += msg.charAt(i);
+        i++;
+        if(i >= msg.length){
+            clearInterval(typing);
+
+            setTimeout(() => {
+                document.getElementById("finalMessageBox").classList.add("fadeOut");
+                setTimeout(() => {
+                    document.getElementById("finalMessageBox").style.display = "none";
+                    document.getElementById("creditsBox").style.display = "block";
+                }, 2000);
+            }, 2000);
+
+            setTimeout(() => {
+                const forever = document.getElementById("foreverText");
+                forever.style.transition = "2s";
+                forever.style.opacity = "1";
+                forever.style.transform = "translate(-50%,-50%) scale(1)";
+
+                // BUG FIX: redirect button show after forever text
+                setTimeout(() => {
+                    const btn = document.getElementById("redirectBtn");
+                    btn.style.display = "block";
+                    setTimeout(() => { btn.style.opacity = "1"; }, 100);
+                }, 3000);
+            }, 13000);
+        }
+    }, 100);
+}
+
+function createHeart(x, y){
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "𖹭";
+    heart.style.left = x + "px";
+    heart.style.top = y + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => { heart.remove(); }, 1500);
+}
+
+let lastHeart = 0;
+document.addEventListener("mousemove", (e) => {
+    const now = Date.now();
+    if(now - lastHeart > 80){
+        createHeart(e.clientX, e.clientY);
+        lastHeart = now;
+    }
+});
+
+// BUG FIX: goNextPage now goes to actual next page, not same page loop
+function goNextPage(){
+    // Change "next_page.html" to your actual next page filename
+    window.location.href = "cake.html";
+}
+
+const buttons = document.querySelectorAll(".content button");
+
+buttons.forEach(btn=>{
+    btn.addEventListener("click",()=>{
+        if(btn.innerText==="Follow"){
+            btn.innerText="Following";
+        }else{
+            btn.innerText="Follow";
+        }
+    });
+});
+</script>
+
+</body>
+</html>
